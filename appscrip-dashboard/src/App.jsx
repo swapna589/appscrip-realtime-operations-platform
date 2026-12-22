@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Client } from "@stomp/stompjs";
 import "./App.css";
 
-const API = "http://localhost:8090/api";
+const API = import.meta.env.VITE_API_BASE_URL || "http://localhost:8090/api";
 
 async function apiRequest(path, options = {}) {
   const response = await fetch(`${API}${path}`, {
@@ -56,7 +56,7 @@ function App() {
 
   useEffect(() => {
     const client = new Client({
-      brokerURL: "ws://localhost:8090/ws",
+      brokerURL: API.replace(/^http/, "ws").replace(/\/api$/, "/ws"),
       reconnectDelay: 5000,
 
       onConnect: () => {
