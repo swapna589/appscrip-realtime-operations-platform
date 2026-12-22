@@ -14,7 +14,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/rules")
-@CrossOrigin(origins = "${app.frontend-url:http://localhost:5173}")
 public class RuleController {
 
     private final RuleService ruleService;

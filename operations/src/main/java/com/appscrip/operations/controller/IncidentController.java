@@ -10,7 +10,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/incidents")
-@CrossOrigin(origins = "${app.frontend-url:http://localhost:5173}")
 public class IncidentController {
 
     private final IncidentService incidentService;

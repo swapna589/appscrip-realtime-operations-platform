@@ -12,7 +12,6 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/events")
-@CrossOrigin(origins = "${app.frontend-url:http://localhost:5173}")
 public class EventHistoryController {
 
     private final DeviceEventRepository eventRepository;

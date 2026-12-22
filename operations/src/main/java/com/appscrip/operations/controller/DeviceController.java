@@ -11,7 +11,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/devices")
-@CrossOrigin(origins = "${app.frontend-url:http://localhost:5173}")
 public class DeviceController {
 
     private final DeviceService deviceService;
